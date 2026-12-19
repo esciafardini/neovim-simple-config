@@ -98,6 +98,15 @@ vim.lsp.config("clojure_lsp", {
   flags = {
     allow_incremental_sync = false, -- send full doc, reduces race conditions
   },
+  -- Note for Claude: semantic tokens are disabled because clojure-lsp's tokens
+  -- misalign after multibyte chars (e.g. "Ilúvatar") and garble colors on save.
+  -- Highlighting relies on Treesitter instead, which needs the tree-sitter CLI
+  -- (`brew install tree-sitter-cli`) or nvim-treesitter (main) can't build
+  -- parsers and Clojure silently falls back to regex syntax, which desyncs.
+  -- Check: :lua print(vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()] ~= nil)
+  on_attach = function(client)
+    client.server_capabilities.semanticTokensProvider = nil
+  end,
 })
 
 vim.lsp.enable("clojure_lsp")

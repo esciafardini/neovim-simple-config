@@ -16,6 +16,9 @@ return {
         LineNr = { fg = theme.syn.type, bg = theme.ui.bg_m3 },
         CursorLineNr = { fg = theme.syn.string, bg = theme.ui.bg_m3, bold = true },
         SignColumn = { bg = theme.ui.bg_m3 },
+        -- Treesitter tags Clojure keywords (:foo/bar) as @string.special.symbol,
+        -- which kanagawa leaves plain; restore the purple italic of the old highlighting
+        ["@string.special.symbol.clojure"] = { link = "Keyword" },
       }
     end,
   },

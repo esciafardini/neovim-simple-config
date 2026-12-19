@@ -35,6 +35,10 @@ return {
       require('nvim-treesitter').install({ "c", "clojure", "html", "javascript", "lua", "python", "query", "ruby", "typescript",
         "tsx", "vim", "vimdoc", "csv" })
 
+      -- Note for Claude: install() needs the tree-sitter CLI (brew install
+      -- tree-sitter-cli). Without it no parsers get built, the pcall below
+      -- fails silently, and highlighting falls back to regex syntax.
+      -- See the clojure_lsp note in lua/lsp.lua.
       -- Enable treesitter highlighting; csv/tsv keep built-in per-column syntax
       vim.api.nvim_create_autocmd("FileType", {
         callback = function(args)
