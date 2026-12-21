@@ -3,7 +3,7 @@ return {
   dependencies = {
     {
       "folke/lazydev.nvim",
-      lazy = false, -- ensure this is loaded to suppress "vim as global" and other irritations
+      lazy = false,
       opts = {
         library = {
           { path = "${3rd}/luv/library", words = { "vim%.uv" } },
@@ -50,15 +50,10 @@ return {
       -- default sources for blink
       default = { "buffer", "lsp", "path", "snippets", "lazydev" },
       per_filetype = {
-        sql = { "dadbod", "snippets", "buffer" },
+        sql = { "snippets", "buffer" },
       },
       -- overrides for sources for filetypes
       providers = {
-        dadbod = {
-          name = "Dadbod",
-          module = "vim_dadbod_completion.blink",
-          score_offset = 100,
-        },
         -- these providers don't work out of the box -- must specify
         lsp = {
           min_keyword_length = 3,  -- don't trigger LSP completion on short strings

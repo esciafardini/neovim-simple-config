@@ -6,15 +6,10 @@ return {
     "theHamsta/nvim-dap-virtual-text",
   },
   keys = {
-    { "<leader>de", function() require("dap").continue() end,          desc = "Debug: Execute" },
-    { "<leader>db", function() require("dap").toggle_breakpoint() end, desc = "Toggle breakpoint" },
-    { "<leader>dc", function() require("dap").run_to_cursor() end,     desc = "Run to cursor" },
+    { "<leader>de", function() require("dap").continue() end,          desc = "Execute Program" },
+    { "<leader>db", function() require("dap").toggle_breakpoint() end, desc = "Toggle Breakpoint" },
     { "<leader>dn", function() require("dap").continue() end,          desc = "Continue" },
-    { "<leader>ds", function() require("dap").step_over() end,         desc = "Step over" },
-    { "<leader>di", function() require("dap").step_into() end,         desc = "Step into" },
-    { "<leader>do", function() require("dap").step_out() end,          desc = "Step out" },
-    { "<leader>dr", function() require("dap").restart() end,           desc = "Restart" },
-    { "<leader>dq", function() require("dap").terminate() end,         desc = "Terminate" },
+    { "<leader>dt", function() require("dap").terminate() end,         desc = "Terminate" },
     { "<leader>du", function() require("dapui").toggle() end,          desc = "Toggle UI" },
     { "<localleader>er", function() require("dapui").eval() end,       desc = "Eval expression",  mode = { "n", "v" } },
     {
@@ -25,7 +20,7 @@ return {
       desc = "Conditional breakpoint"
     },
     {
-      "<leader>dm",
+      "<leader>dc",
       function()
         vim.cmd("write")
         local src = vim.fn.expand("%:p")
@@ -37,7 +32,7 @@ return {
           vim.notify(res.stderr, vim.log.levels.ERROR)
         end
       end,
-      desc = "Compile for debugging"
+      desc = "Compile (gcc)"
     },
   },
   config = function()

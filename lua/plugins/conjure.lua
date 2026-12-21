@@ -20,22 +20,6 @@ local function connect_to_shadow_app()
     end)
 end
 
--- dadbod runs psql with --no-psqlrc, so put every non-system schema on its search_path
--- (public and common first) so app and tenant tables all complete, whatever they're named
-local function completion_url(url)
-  local schemas = vim.fn.systemlist({
-    "psql", "-X", "-w", "-At", "--dbname", url, "-c",
-    "select nspname from pg_namespace"
-      .. " where nspname !~ '^pg_' and nspname <> 'information_schema'"
-      .. " order by nspname <> 'public', nspname <> 'common', nspname",
-  })
-  if vim.v.shell_error ~= 0 or #schemas == 0 then
-    return url
-  end
-  return url .. (url:find("?", 1, true) and "&" or "?")
-    .. "options=-csearch_path%3D" .. table.concat(schemas, "%2C")
-end
-
 local function connect_to_psql(env_var)
   return function()
     local url = vim.env[env_var]
@@ -44,11 +28,6 @@ local function connect_to_psql(env_var)
       return
     end
     vim.g["conjure#client#sql#stdio#command"] = "psql " .. url
-    -- point dadbod completion at the same DB and refresh its table/column cache
-    local db_url = completion_url(url)
-    vim.g.db = db_url
-    vim.b.db = db_url
-    pcall(vim.fn["vim_dadbod_completion#fetch"], vim.api.nvim_get_current_buf())
     vim.cmd("ConjureSqlStop")
     vim.defer_fn(function()
       vim.cmd("ConjureSqlStart")
@@ -58,13 +37,14 @@ end
 
 return {
   "Olical/conjure",
-  ft = { "clojure", "fennel", "python", "lua", "sql" },
+  ft = { "clojure", "fennel", "python", "lua", "sql", "c" },
   init = function()
     vim.g["conjure#client#clojure#nrepl#connection#auto_repl#enabled"] = false
     vim.g["conjure#extract#tree_sitter#enabled"] = true
     vim.g["conjure#mapping#doc_word"] = "k" -- registers as <localleader>k
     vim.g["conjure#log#filetype"] = "clojure"
-    vim.g["conjure#filetypes"] = { "clojure", "fennel", "python", "lua", "sql" }
+    vim.g["conjure#filetypes"] = { "clojure", "fennel", "python", "lua", "sql", "c" }
+    vim.g["conjure#filetype#c"] = "conjure_clang_repl"
   end,
   keys = {
     -- Clojure

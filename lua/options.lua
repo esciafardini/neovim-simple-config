@@ -52,6 +52,7 @@ vim.keymap.set("n", "<S-l>", ":bnext<CR>", { desc = "Next buffer" })
 vim.keymap.set("n", "<S-h>", ":bprev<CR>", { desc = "Previous buffer" })
 vim.keymap.set('n', '<leader>r', ':set relativenumber!<CR>')
 vim.keymap.set('n', '<leader>S', ':set spell!<CR>')
+vim.keymap.set("i", "jk", "<Esc>", { desc = "Exit insert mode" })
 
 vim.api.nvim_create_user_command("Rtfm", "tab help toc", {})
 vim.api.nvim_create_user_command("Wq", "wq", {})
