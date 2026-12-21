@@ -53,7 +53,15 @@ return {
       },
       sections = {
         lualine_c = {
-          { 'filename', path = 3 }, -- absolute, ~ for $HOME
+          {
+            'filename',
+            path = 3, -- absolute, ~ for $HOME
+            fmt = function(str) -- trim to parent/parent/file
+              local parts = vim.split(str, '/', { plain = true })
+              if #parts <= 3 then return str end
+              return '…/' .. table.concat(parts, '/', #parts - 2)
+            end,
+          },
           {
             function()
               local mode = vim.api.nvim_get_mode().mode
