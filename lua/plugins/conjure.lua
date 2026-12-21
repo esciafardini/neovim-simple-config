@@ -44,7 +44,6 @@ return {
     vim.g["conjure#mapping#doc_word"] = "k" -- registers as <localleader>k
     vim.g["conjure#log#filetype"] = "clojure"
     vim.g["conjure#filetypes"] = { "clojure", "fennel", "python", "lua", "sql", "c" }
-    vim.g["conjure#filetype#c"] = "conjure_clang_repl"
   end,
   keys = {
     -- Clojure
