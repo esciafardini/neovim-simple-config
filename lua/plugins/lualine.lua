@@ -53,7 +53,7 @@ return {
       },
       sections = {
         lualine_c = {
-          'filename',
+          { 'filename', path = 3 }, -- absolute, ~ for $HOME
           {
             function()
               local mode = vim.api.nvim_get_mode().mode
