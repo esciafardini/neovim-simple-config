@@ -63,3 +63,23 @@
 ; Namespace part of ns/name symbols, matching keywords above.
 (sym_lit namespace: (sym_ns) @module)
 (sym_lit "/" @punctuation.delimiter)
+
+; Namespace names in (:require [silmaril.cljs.db :as db]) and its alias.
+; (The dots live inside one sym_name node, so the whole name is colored.)
+(list_lit
+  .
+  (kwd_lit) @_req
+  (#any-of? @_req ":require" ":require-macros" ":use" ":import")
+  (vec_lit . (sym_lit) @module))
+
+(list_lit
+  .
+  (kwd_lit) @_req
+  (#any-of? @_req ":require" ":require-macros" ":use" ":import")
+  (sym_lit) @module)
+
+(vec_lit
+  (kwd_lit) @_as
+  (#any-of? @_as ":as" ":as-alias")
+  .
+  (sym_lit) @module)

@@ -31,6 +31,7 @@ vim.opt.ignorecase = true
 vim.opt.inccommand = "split"
 -- Scrolling (10 line buffer scrolling, don't wrap when text goes off screen)
 vim.opt.scrolloff = 10
+vim.opt.mousescroll = "ver:1,hor:2" -- 1 line per wheel event (default 3) for smoother scrolling
 vim.opt.wrap = false
 -- Window Split Direction
 vim.opt.splitbelow = true
