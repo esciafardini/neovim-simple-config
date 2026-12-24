@@ -31,13 +31,29 @@
 (list_lit
   .
   (sym_lit) @_def
-  (#any-of? @_def "defn" "defn-" "fn" "fn*" "defmacro" "defmethod")
+  (#any-of? @_def "defn" "defn-" "fn" "fn*" "defmacro")
   .
-  (_)?
+  ; name only, not (_): a wildcard eats the params of (fn [x] [:div ...])
+  ; and then the hiccup body gets colored as params
+  (sym_lit)?
   .
   (str_lit)?
   .
   (map_lit)?
+  .
+  (vec_lit
+    [(vec_lit . (sym_lit) @variable)
+     (sym_lit) @variable]))
+
+; defmethod params: (defmethod name dispatch-val [params] ...)
+(list_lit
+  .
+  (sym_lit) @_def
+  (#eq? @_def "defmethod")
+  .
+  (sym_lit)
+  .
+  (_)
   .
   (vec_lit
     [(vec_lit . (sym_lit) @variable)

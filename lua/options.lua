@@ -98,6 +98,16 @@ vim.api.nvim_create_autocmd("FileType", {
     for open, close in pairs(paren_pairs) do
       vim.keymap.set("i", open, open .. close .. "<Left>", { buffer = true })
     end
+    -- backspace inside an empty pair deletes both sides
+    -- (not an expr mapping: those can run before queued keys land, e.g. in macros)
+    vim.keymap.set("i", "<BS>", function()
+      local col = vim.fn.col(".")
+      local line = vim.fn.getline(".")
+      local before, after = line:sub(col - 1, col - 1), line:sub(col, col)
+      local in_empty_pair = after ~= "" and paren_pairs[before] == after
+      local keys = in_empty_pair and "<BS><Del>" or "<BS>"
+      vim.api.nvim_feedkeys(vim.keycode(keys), "ni", false)
+    end, { buffer = true, desc = "Delete empty bracket pair" })
   end
 })
 
