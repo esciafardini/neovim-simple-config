@@ -53,6 +53,7 @@ return {
         never_show = {
           ".idea", "target", "tmprelease", ".git", ".DS_Store", ".lein-failures",
           ".lein-repl-history", "acl.iml", "figwheel_server.log", "node_modules",
+          ".shadow-cljs", ".clj-kondo", ".cpcache", ".lsp", "cljs-runtime",
         },
       },
     },
